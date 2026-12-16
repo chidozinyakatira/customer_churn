@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Customer Churn: who is about to leave?</title>
+<meta name="description" content="SQL exploration and a logistic regression that ranks 7,043 telecom customers by risk of leaving.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#16241A;background:#F6FBF6;line-height:1.55}
+.w{max-width:1120px;margin:auto;padding:64px 24px}
+h1,h2,h3,.stat b,.logo{font-family:'Space Grotesk',sans-serif;line-height:1.1;margin:0}
+h1{font-size:clamp(40px,8vw,72px);max-width:900px}
+h2{font-size:42px;margin-bottom:24px}
+p{font-size:19px;max-width:720px;color:#3F5243}
+header{border-bottom:1px solid #C8E6C9}
+header .w,.flex{display:flex;flex-wrap:wrap;gap:20px}
+header .w{padding-top:20px;padding-bottom:20px;justify-content:space-between}
+.logo{font-size:20px;font-weight:700}
+nav a{margin-left:20px;color:#16241A;text-decoration:none}
+.btn{background:#1B5E20;color:#fff;text-decoration:none;font-weight:600;padding:16px 28px;border-radius:10px}
+.alt{background:#C8E6C9;color:#14301A}
+.stat{flex:1 1 190px;background:#C8E6C9;border-radius:16px;padding:28px}
+.stat b{display:block;font-size:56px;margin-bottom:8px}
+.white{background:#fff;border-block:1px solid #C8E6C9}
+.row{display:flex;align-items:center;gap:12px;margin:12px 0}
+.row b{width:140px}
+.track{flex:1}
+.track i{display:block;height:22px;background:#1B5E20;border-radius:4px}
+table{width:100%;border-collapse:collapse;margin-top:32px}
+th,td{text-align:left;padding:12px 8px;border-bottom:1px solid #C8E6C9}
+</style>
+</head>
+<body>
+<header><div class="w"><span class="logo">Customer Churn</span><nav><a href="#findings">Findings</a><a href="#pipeline">Method</a><a href="#limits">Limits</a></nav></div></header>
+<main>
+<div class="w">
+<h1>Which customers are about to leave?</h1>
+<p>A churn analysis of 7,043 telecom customers, using SQL to explore and logistic regression to rank who is at risk.</p>
+<div class="flex"><a class="btn" href="https://github.com/chidozinyakatira/customer-churn">View the code on GitHub</a></div>
+</div>
+<div class="w flex" style="padding-top:0"><div class="stat"><b>74.9%</b><span>Churners caught among customers the model had not seen</span></div><div class="stat"><b>0.842</b><span>ROC-AUC on the test set</span></div><div class="stat"><b>49.7%</b><span>Of all churners sit in the riskiest 20% of customers</span></div></div>
+<section id="findings" class="white"><div class="w">
+<h2>What the data says</h2>
+<p>Churn rate by contract type.</p>
+<div class="row"><b>Month-to-month</b><div class="track"><i style="width:100%"></i></div><span>42.7%</span></div><div class="row"><b>One year</b><div class="track"><i style="width:26%"></i></div><span>11.3%</span></div><div class="row"><b>Two year</b><div class="track"><i style="width:7%"></i></div><span>2.8%</span></div>
+<table><tr><th>Threshold</th><th>Accuracy</th><th>Churners caught</th><th>Flagged who did leave</th></tr>
+<tr><td>0.50 (default)</td><td>80.6%</td><td>55.9%</td><td>65.7%</td></tr>
+<tr><td>0.31 (chosen)</td><td>75.7%</td><td>74.9%</td><td>52.9%</td></tr></table>
+<p>The lower threshold catches more churners at the cost of more false alarms. This assumes a missed customer costs more than an unneeded retention offer.</p>
+<p><strong>Recommendation:</strong> start retention offers with the highest-risk month-to-month customers, and test them against a control group.</p>
+</div></section>
+<section id="pipeline"><div class="w"><h2>Method</h2><div class="flex"><div class="stat"><h3>Data</h3><span>7,043 customers from the IBM Telco sample</span></div><div class="stat"><h3>SQL</h3><span>Churn rate by contract type in SQLite</span></div><div class="stat"><h3>Model</h3><span>Logistic regression with scikit-learn</span></div><div class="stat"><h3>Threshold</h3><span>Chosen by cross-validation on training data</span></div><div class="stat"><h3>Test</h3><span>Checked on 1,409 held-out customers</span></div></div></div></section>
+<section id="limits" class="white"><div class="w"><h2>Limitations</h2>
+<p>The data is one historical snapshot with no dates, so performance over time is untested. The model shows association, not what causes customers to leave.</p></div></section>
+</main>
+<footer class="w">Built by Chido Zinyakatira · <a href="https://chidozinyakatira.github.io/Portfolio_Site/">Portfolio</a></footer>
+</body>
+</html>
